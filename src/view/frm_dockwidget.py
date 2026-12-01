@@ -813,7 +813,7 @@ class QRiSDockWidget(QtWidgets.QDockWidget):
                     self.add_context_menu_item(self.menu, "Unlock All Layers in Project", "lock_open_right", lambda: self.set_group_lock_state(model_data, False, model_item))
                     self.menu.addSeparator()
                     self.add_context_menu_item(self.menu, "Export as a New Project", "project_export", lambda: self.export_project(model_data))
-                    self.add_context_menu_item(self.menu, "Export Project as a Zip File", "zip-folder", lambda: self.zip_project(model_data))
+                    # self.add_context_menu_item(self.menu, "Export Project as a Zip File", "zip-folder", lambda: self.zip_project(model_data))
                     self.add_context_menu_item(self.menu, "Create Vicinity Map", "vicinity_map", lambda: self.create_vicinity_map(model_data))
                     self.add_context_menu_item(self.menu, "Save Current SRS to Project", "globe", lambda: self.save_project_srs(show_feedback=True))
                     self.add_context_menu_item(self.menu, "Close Project", "close", lambda: self.destroy_docwidget())
