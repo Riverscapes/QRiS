@@ -803,8 +803,8 @@ class QRiSToolbar:
 
     def open_qris_project(self, db_path: str, warn_lock_files: bool = True):
 
-        if warn_lock_files and not self.confirm_project_lock_files(db_path):
-            return
+        # if warn_lock_files and not self.confirm_project_lock_files(db_path):
+        #     return
 
         if self.dockwidget is not None:
             self.close_project()
