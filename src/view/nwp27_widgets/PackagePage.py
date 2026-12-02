@@ -1,7 +1,5 @@
 import json
 import os
-import subprocess
-import sys
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 from qgis.core import QgsApplication
@@ -199,15 +197,7 @@ class PackagePage(BaseWidget):
             msg_box.setStandardButtons(QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No)
             ret = msg_box.exec()
             if ret == QMessageBox.StandardButton.Yes:
-                import subprocess
-                import sys
-
-                if sys.platform == "darwin":
-                    subprocess.Popen(["open", self.export_folder])
-                elif sys.platform == "win32":
-                    subprocess.Popen(["explorer", self.export_folder])
-                else:
-                    subprocess.Popen(["xdg-open", self.export_folder])
+                explore_folder(self.export_folder)
 
     # Stub callbacks associated with each product
 
@@ -354,12 +344,4 @@ class PackagePage(BaseWidget):
     def browse_export_folder(self) -> None:
         """Open finder or Windows explorer at the export/package folder. Ensure it exists before doing so."""
 
-        if not os.path.exists(self.export_folder):
-            os.makedirs(self.export_folder, exist_ok=True)
-
-        if sys.platform == "darwin":
-            subprocess.call(["open", self.export_folder])
-        elif sys.platform == "win32":
-            subprocess.call(["explorer", self.export_folder])
-        else:
-            subprocess.call(["xdg-open", self.export_folder])
+        explore_folder(self.export_folder, create_if_missing=True)

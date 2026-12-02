@@ -1,5 +1,6 @@
 import os
 from pathlib import PurePosixPath
+import shutil
 import subprocess
 import sys
 from urllib.parse import urlparse
@@ -111,6 +112,19 @@ def is_url(value):
     return all([result.scheme, result.netloc])
 
 
+def folder_opener() -> str | None:
+    """Absolute path of the platform's folder-opening helper, or ``None`` if it is not installed.
+
+    ``shutil.which`` gives a fully-qualified executable path rather than relying on the
+    process ``PATH`` being searched, and lets Linux sessions without a desktop (no
+    ``xdg-open``) fail quietly instead of raising ``FileNotFoundError``.
+    """
+    if sys.platform == "darwin":
+        return shutil.which("open")
+
+    return shutil.which("xdg-open")
+
+
 def explore_folder(folder: str, create_if_missing: bool = False) -> None:
     """Generic method for opening finder or file explorer to a specific folder.
 
@@ -125,11 +139,17 @@ def explore_folder(folder: str, create_if_missing: bool = False) -> None:
     if create_if_missing and not os.path.exists(folder):
         os.makedirs(folder, exist_ok=True)
 
-    if sys.platform == "darwin":
-        subprocess.Popen(["open", folder])
-    elif sys.platform == "win32":
+    if sys.platform == "win32":
         # Use os.startfile on Windows — it handles spaces and mixed slashes
         # without blocking, and doesn't depend on explorer.exe being in PATH.
-        os.startfile(os.path.normpath(folder))
-    else:
-        subprocess.Popen(["xdg-open", folder])
+        os.startfile(os.path.normpath(folder))  # nosec B606 - fixed OS API, no shell involved; folder is passed as data, not as a command
+        return
+
+    opener = folder_opener()
+    if opener is None:
+        return
+
+    # Argument-list form with shell=False, launching an executable resolved to an absolute
+    # path above: `folder` is handed to the OS as a single argv element and is never parsed
+    # as a command, so there is no path by which a project path could execute code here.
+    subprocess.Popen([opener, folder])  # nosec B603
