@@ -1,5 +1,10 @@
 # QRiS Plugin
 
+## [1.3.9] 1 Dec 2026
+
+- Removed the "Export Project as a Zip File" option from the project right-click menu (added in 1.3.8) while we work out a safe way to do it. Zipping a project while QGIS has it open can capture database lock files and corrupt the project for whoever opens the zip [#1139](https://github.com/Riverscapes/QRiS/issues/1139)
+- Removed the lock file warning shown when opening a project (added in 1.3.8). Opening a project creates `qris.gpkg-wal` and `qris.gpkg-shm` every time, so the warning could not tell a project that was not closed properly from one that is simply open [#1160](https://github.com/Riverscapes/QRiS/issues/1160)
+
 ## [1.3.8] 20 Nov 2026
 
 - Export a whole project as a zip file from the project right-click menu [#1139](https://github.com/Riverscapes/QRiS/issues/1139)
